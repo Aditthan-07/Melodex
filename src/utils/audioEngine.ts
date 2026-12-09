@@ -231,9 +231,11 @@ class AudioEngine {
   }
 
   public setCrackleVolume(value: number) {
+    if (!Number.isFinite(value)) return;
     if (!this.audioCtx) this.initAudioContext();
     if (this.crackleGain && this.audioCtx) {
-      this.crackleGain.gain.setValueAtTime(value * 0.55, this.audioCtx.currentTime);
+      const clamped = Math.max(0, Math.min(1, value));
+      this.crackleGain.gain.setValueAtTime(clamped * 0.55, this.audioCtx.currentTime);
     }
   }
 
@@ -333,12 +335,15 @@ class AudioEngine {
   }
 
   public seek(pct: number) {
+    if (!Number.isFinite(pct)) return;
     if (this.audio.duration && isFinite(this.audio.duration)) {
-      this.audio.currentTime = (pct / 100) * this.audio.duration;
+      const clampedPct = Math.max(0, Math.min(100, pct));
+      this.audio.currentTime = (clampedPct / 100) * this.audio.duration;
     }
   }
 
   public setVolume(vol: number) {
+    if (!Number.isFinite(vol)) return;
     const safeVol = Math.max(0, Math.min(1, vol));
     this.audio.volume = safeVol;
     if (this.masterGain && this.audioCtx) {
@@ -359,6 +364,18 @@ class AudioEngine {
   }
 
   public destroy() {
+    for (const osc of [this.wowOsc, this.flutterOsc]) {
+      if (osc) {
+        try {
+          osc.stop();
+          osc.disconnect();
+        } catch {
+          // Ignore already stopped oscillators
+        }
+      }
+    }
+    this.wowOsc = null;
+    this.flutterOsc = null;
     if (this.crackleNode) {
       this.crackleNode.disconnect();
       this.crackleNode = null;
