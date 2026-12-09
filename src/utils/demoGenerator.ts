@@ -3,7 +3,7 @@ import { Track } from '../types';
 /**
  * Encodes audio samples (Float32Array for Left and Right) into a standard 16-bit PCM WAV Blob.
  */
-function encodeWav(left: Float32Array, right: Float32Array, sampleRate: number): Blob {
+export function encodeWav(left: Float32Array, right: Float32Array, sampleRate: number): Blob {
   const numChannels = 2;
   const numSamples = left.length;
   const bytesPerSample = 2; // 16-bit
