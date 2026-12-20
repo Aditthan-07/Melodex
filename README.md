@@ -38,6 +38,7 @@ git clone https://github.com/Aditthan-07/Melodex.git
 cd Melodex
 npm install
 npm run dev
+npm test -- --run
 ```
 
 Open [`http://localhost:5173`](http://localhost:5173) in your browser.
