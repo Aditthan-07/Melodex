@@ -63,6 +63,10 @@ describe('tagReader metadata extraction', () => {
     expect(meta).toEqual({});
   });
 
+  it('returns empty metadata safely for empty buffers', () => {
+    expect(extractMetadataFromBuffers(new Uint8Array(0))).toEqual({});
+  });
+
   it('falls back to ID3v1 tail tags when ID3v2 header is absent', () => {
     const head = new Uint8Array(16);
     const tail = new Uint8Array(128);
